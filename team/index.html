@@ -81,19 +81,18 @@ description: "Research lab led by Dr. Zhengjie Zhou at Temple University. Focus 
 
 
 <!-- ============================================================
-     GROUP PHOTOS SECTION
-     - Bootstrap 4 grid: 3 per row on desktop, 2 on tablet, 1 on mobile
-     - Uniform height + crop via .group-photo
-     - Click to open full-size in new tab
-     - Caption under each photo
-     - Images live in /static/img/group/  (create this folder)
+     GROUP PHOTOS SECTION (2 per row + Lightbox Gallery)
      ============================================================ -->
+
+<!-- 1. Load the Lightbox CSS & JS (Required for the gallery popup) -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
 
 <style>
   .group-photo {
     width: 100%;
-    height: 220px;              /* uniform height — adjust if you like */
-    object-fit: cover;          /* crops instead of stretching */
+    height: 300px;              /* Made taller since we only have 2 per row now */
+    object-fit: cover;          
     object-position: center;
     border-radius: 6px;
     display: block;
@@ -107,15 +106,34 @@ description: "Research lab led by Dr. Zhengjie Zhou at Temple University. Focus 
     display: block;
     overflow: hidden;
     border-radius: 6px;
+    position: relative;
+  }
+  /* Adds a little icon to show it's a gallery */
+  .group-photo-link::after {
+    content: "🔍 View Album";
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .group-photo-link:hover::after {
+    opacity: 1;
   }
   .group-photo-caption {
     text-align: center;
-    font-size: .9rem;
-    color: #555;
-    margin-top: .5rem;
+    font-size: 0.95rem;
+    color: #333;
+    margin-top: 0.8rem;
+    font-weight: 500;
   }
   .group-photos-row > [class*="col-"] {
-    margin-bottom: 1.5rem;      /* even vertical spacing */
+    margin-bottom: 2rem;      
   }
 </style>
 
@@ -124,76 +142,60 @@ description: "Research lab led by Dr. Zhengjie Zhou at Temple University. Focus 
 <h2>Group Photos</h2>
 
 <div class="container">
+  <!-- CHANGED TO col-md-6 for 2 per row -->
   <div class="row group-photos-row">
 
-    <!-- ---------- Photo 1 ---------- -->
-    <div class="col-md-4 col-sm-6">
-      <a href="/static/img/members/Group photos/IMG_2998.JPG" target="_blank" rel="noopener" class="group-photo-link">
-        <img src="/static/img/members/Group photos/IMG_2998.JPG"
-             class="group-photo"
-             alt="static/img/members/Group photos/IMG_2998.JPG">
+    <!-- ==========================================
+         ALBUM 1: Conference 2026
+         ========================================== -->
+    <div class="col-md-6">
+      <!-- Notice we added data-lightbox="album1" -->
+      <a href="/static/img/members/Group%20photos/IMG_2998.JPG" data-lightbox="album1" data-title="NANODDS2026 Conference, Oklahoma City — Winter 2026" class="group-photo-link">
+        <img src="/static/img/members/Group%20photos/IMG_2998.JPG" class="group-photo" alt="NANODDS Conference">
       </a>
       <div class="group-photo-caption">NANODDS2026 Conference, Oklahoma City — Winter 2026</div>
+
+      <!-- HIDDEN PICTURES: 
+           To put more pictures in this album without making the page messy, 
+           hide the links. Lightbox will still find them and let you swipe through! -->
+      <a href="/static/img/members/Group%20photos/IMG_3175.JPG" data-lightbox="album1" data-title="NANODDS2026 Conference, Oklahoma City — Winter 2026" style="display:none;"></a>
     </div>
 
-    <!-- ---------- Photo 2 ---------- -->
-    <div class="col-md-4 col-sm-6">
-      <a href="/static/img/members/Group photos/IMG_3175.JPGg" target="_blank" rel="noopener" class="group-photo-link">
-        <img src="/static/img/members/Group photos/IMG_3175.JPG"
-             class="group-photo"
-             alt="static/img/members/Group photos/IMG_3175.JPG">
+    <!-- ==========================================
+         ALBUM 2: Example Lab Event 
+         ========================================== -->
+    <div class="col-md-6">
+      <a href="/static/img/group/group3.jpg" data-lightbox="album2" data-title="Conference dinner — 2023" class="group-photo-link">
+        <img src="/static/img/group/group3.jpg" class="group-photo" alt="Conference dinner">
       </a>
-      <div class="group-photo-caption">NANODDS2026 Conference, Oklahoma City — Winter 2026</div>
+      <div class="group-photo-caption">Conference Dinner — 2023</div>
+      
+      <!-- Add more hidden pictures for Album 2 here -->
     </div>
 
-    <!-- ---------- Photo 3 ---------- -->
-    <div class="col-md-4 col-sm-6">
-      <a href="/static/img/group/group3.jpg" target="_blank" rel="noopener" class="group-photo-link">
-        <img src="/static/img/group/group3.jpg"
-             class="group-photo"
-             alt="Conference dinner 2023">
+    <!-- ==========================================
+         ALBUM 3: Example Welcome Event
+         ========================================== -->
+    <div class="col-md-6">
+      <a href="/static/img/group/group4.jpg" data-lightbox="album3" data-title="New student welcome 2024" class="group-photo-link">
+        <img src="/static/img/group/group4.jpg" class="group-photo" alt="New student welcome">
       </a>
-      <div class="group-photo-caption">Conference dinner — 2023</div>
+      <div class="group-photo-caption">New Student Welcome — 2024</div>
     </div>
 
-    <!-- ---------- Photo 4 ---------- -->
-    <div class="col-md-4 col-sm-6">
-      <a href="/static/img/group/group4.jpg" target="_blank" rel="noopener" class="group-photo-link">
-        <img src="/static/img/group/group4.jpg"
-             class="group-photo"
-             alt="New student welcome 2024">
+    <!-- ==========================================
+         ALBUM 4: Example Lab Lunch
+         ========================================== -->
+    <div class="col-md-6">
+      <a href="/static/img/group/group5.jpg" data-lightbox="album4" data-title="Lab lunch" class="group-photo-link">
+        <img src="/static/img/group/group5.jpg" class="group-photo" alt="Lab lunch">
       </a>
-      <div class="group-photo-caption">New student welcome — 2024</div>
+      <div class="group-photo-caption">Lab Lunch</div>
     </div>
 
-    <!-- ---------- Photo 5 ---------- -->
-    <div class="col-md-4 col-sm-6">
-      <a href="/static/img/group/group5.jpg" target="_blank" rel="noopener" class="group-photo-link">
-        <img src="/static/img/group/group5.jpg"
-             class="group-photo"
-             alt="Lab lunch">
-      </a>
-      <div class="group-photo-caption">Lab lunch</div>
-    </div>
-
-    <!-- ---------- Photo 6 ---------- -->
-    <div class="col-md-4 col-sm-6">
-      <a href="/static/img/group/group6.jpg" target="_blank" rel="noopener" class="group-photo-link">
-        <img src="/static/img/group/group6.jpg"
-             class="group-photo"
-             alt="Graduation day">
-      </a>
-      <div class="group-photo-caption">Graduation day</div>
-    </div>
-
-    <!-- ============================================================
-         TO ADD MORE PHOTOS:
-         Copy one col-md-4 block and change:
-           1. href="/static/img/group/groupN.jpg"
-           2. src="/static/img/group/groupN.jpg"
-           3. alt="..."  (description)
-           4. caption text
-         ============================================================ -->
+  </div>
+</div>
+<!-- End Group Photos Section -->
 
   </div>
 </div>
