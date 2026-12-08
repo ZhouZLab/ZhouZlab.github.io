@@ -89,23 +89,34 @@ description: "Research lab led by Dr. Zhengjie Zhou at Temple University. Focus 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
 
 <style>
-  /* --- FIX FOR LEFT/RIGHT MARGINS --- */
-  .group-photos-row {
+  /* 1. Force the container to have no padding */
+  .group-photo-container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    max-width: 100% !important; /* Prevents the container from being narrower than the text */
+  }
+
+  /* 2. Remove negative margins from the row */
+  .group-photo-container .row {
     margin-left: 0 !important;
     margin-right: 0 !important;
   }
-  /* Remove left margin from the left-side photos */
-  .group-photos-row > div:nth-child(odd) {
+
+  /* 3. Set specific padding for the columns */
+  .group-photo-container [class*="col-"] {
     padding-left: 0 !important;
-    padding-right: 15px !important; /* Keeps the gap in the middle */
-  }
-  /* Remove right margin from the right-side photos */
-  .group-photos-row > div:nth-child(even) {
     padding-right: 0 !important;
-    padding-left: 15px !important;
   }
-  
-  /* Force images to have no extra theme margins */
+
+  /* 4. Add the gap back in between the two pictures */
+  .group-photo-container .col-md-6:nth-child(odd) {
+    padding-right: 15px !important; /* Right side of the left picture */
+  }
+  .group-photo-container .col-md-6:nth-child(even) {
+    padding-left: 15px !important; /* Left side of the right picture */
+  }
+
+  /* 5. Remove margins from the images themselves */
   .group-photo {
     width: 100%;
     height: 300px;              
@@ -113,7 +124,7 @@ description: "Research lab led by Dr. Zhengjie Zhou at Temple University. Focus 
     object-position: center;
     border-radius: 6px;
     display: block;
-    margin: 0 !important; /* Kills any default image margin from your theme */
+    margin: 0 !important; 
     transition: transform .25s ease, box-shadow .25s ease;
   }
   
@@ -165,7 +176,8 @@ description: "Research lab led by Dr. Zhengjie Zhou at Temple University. Focus 
 <h2>Group Photos</h2>
 
 <div class="container">
-  <!-- CHANGED TO col-md-6 for 2 per row -->
+  <!-- Change this line: -->
+  <div class="container group-photo-container">
   <div class="row group-photos-row">
 
     <!-- ==========================================
