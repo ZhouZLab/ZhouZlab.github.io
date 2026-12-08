@@ -80,15 +80,121 @@ description: "Research lab led by Dr. Zhengjie Zhou at Temple University. Focus 
 </div> {% endfor %}
 
 
-<!-- New Group Photos Section -->
+<!-- ============================================================
+     GROUP PHOTOS SECTION
+     - Bootstrap 4 grid: 3 per row on desktop, 2 on tablet, 1 on mobile
+     - Uniform height + crop via .group-photo
+     - Click to open full-size in new tab
+     - Caption under each photo
+     - Images live in /static/img/group/  (create this folder)
+     ============================================================ -->
+
+<style>
+  .group-photo {
+    width: 100%;
+    height: 220px;              /* uniform height — adjust if you like */
+    object-fit: cover;          /* crops instead of stretching */
+    object-position: center;
+    border-radius: 6px;
+    display: block;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .group-photo:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  }
+  .group-photo-link {
+    display: block;
+    overflow: hidden;
+    border-radius: 6px;
+  }
+  .group-photo-caption {
+    text-align: center;
+    font-size: .9rem;
+    color: #555;
+    margin-top: .5rem;
+  }
+  .group-photos-row > [class*="col-"] {
+    margin-bottom: 1.5rem;      /* even vertical spacing */
+  }
+</style>
+
 <br>
 <hr>
 <h2>Group Photos</h2>
+
 <div class="container">
-  <div class="row">
-    <!-- Example group photo - you can add multiple images as needed -->
-    
+  <div class="row group-photos-row">
+
+    <!-- ---------- Photo 1 ---------- -->
+    <div class="col-md-4 col-sm-6">
+      <a href="/static/img/group/group1.jpg" target="_blank" rel="noopener" class="group-photo-link">
+        <img src="/static/img/group/group1.jpg"
+             class="group-photo"
+             alt="Zhou Lab group photo, Summer 2024">
+      </a>
+      <div class="group-photo-caption">Lab group — Summer 2024</div>
     </div>
-    <!-- Add more group photos as needed -->
+
+    <!-- ---------- Photo 2 ---------- -->
+    <div class="col-md-4 col-sm-6">
+      <a href="/static/img/group/group2.jpg" target="_blank" rel="noopener" class="group-photo-link">
+        <img src="/static/img/group/group2.jpg"
+             class="group-photo"
+             alt="Lab retreat 2023">
+      </a>
+      <div class="group-photo-caption">Lab retreat — 2023</div>
+    </div>
+
+    <!-- ---------- Photo 3 ---------- -->
+    <div class="col-md-4 col-sm-6">
+      <a href="/static/img/group/group3.jpg" target="_blank" rel="noopener" class="group-photo-link">
+        <img src="/static/img/group/group3.jpg"
+             class="group-photo"
+             alt="Conference dinner 2023">
+      </a>
+      <div class="group-photo-caption">Conference dinner — 2023</div>
+    </div>
+
+    <!-- ---------- Photo 4 ---------- -->
+    <div class="col-md-4 col-sm-6">
+      <a href="/static/img/group/group4.jpg" target="_blank" rel="noopener" class="group-photo-link">
+        <img src="/static/img/group/group4.jpg"
+             class="group-photo"
+             alt="New student welcome 2024">
+      </a>
+      <div class="group-photo-caption">New student welcome — 2024</div>
+    </div>
+
+    <!-- ---------- Photo 5 ---------- -->
+    <div class="col-md-4 col-sm-6">
+      <a href="/static/img/group/group5.jpg" target="_blank" rel="noopener" class="group-photo-link">
+        <img src="/static/img/group/group5.jpg"
+             class="group-photo"
+             alt="Lab lunch">
+      </a>
+      <div class="group-photo-caption">Lab lunch</div>
+    </div>
+
+    <!-- ---------- Photo 6 ---------- -->
+    <div class="col-md-4 col-sm-6">
+      <a href="/static/img/group/group6.jpg" target="_blank" rel="noopener" class="group-photo-link">
+        <img src="/static/img/group/group6.jpg"
+             class="group-photo"
+             alt="Graduation day">
+      </a>
+      <div class="group-photo-caption">Graduation day</div>
+    </div>
+
+    <!-- ============================================================
+         TO ADD MORE PHOTOS:
+         Copy one col-md-4 block and change:
+           1. href="/static/img/group/groupN.jpg"
+           2. src="/static/img/group/groupN.jpg"
+           3. alt="..."  (description)
+           4. caption text
+         ============================================================ -->
+
   </div>
 </div>
+<!-- End Group Photos Section -->
